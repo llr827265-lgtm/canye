@@ -861,11 +861,13 @@ bgLayerGeom(l, zoomed > 100 ? zoomed / 100 : 1);
 const setBgLayerImage = (data) => {
 deskWallSrc = data || null;
 deskLayerMode = data ? 'img' : 'none';
+if (data) { try { document.documentElement.classList.remove('boot-wall'); } catch (e) {} }
 deskBlurSchedule();
 };
 const setBgLayerPreset = (css) => {
 deskWallSrc = null;
 deskLayerMode = 'css';
+try { document.documentElement.classList.remove('boot-wall'); } catch (e) {}
 if (deskBlurTimer) { clearTimeout(deskBlurTimer); deskBlurTimer = null; }
 const l = ensureBgLayer(); if (!l) return;
 if (l.style.backgroundImage !== css) {
@@ -912,6 +914,7 @@ store.remove('phone-bg-pos-x');
 store.remove('phone-bg-pos-y');
 store.remove('phone-bg-size');
 try { store.remove(PBG_ACTIVE); } catch (e) {}
+try { document.documentElement.classList.remove('boot-wall'); } catch (e) {}
 syncBgUI();
 const pv = document.getElementById('bg-preset-val'); if (pv) pv.textContent = '默认';
 };

@@ -149,6 +149,15 @@ picked++;
 if (picked >= drawn.length) {
 tip.textContent = '抽完了 · 共 ' + drawn.length + ' 张';
 try { stage.style.display = 'none'; } catch (e) {}
+try {
+var autoChk = el('div-auto-send');
+if (autoChk && autoChk.checked && window.chatAddIn) {
+drawn.forEach(function (t, i) {
+setTimeout(function () { try { window.chatAddIn(t); } catch (e2) {} }, i * 450);
+});
+setTimeout(function () { try { if (window.toast) window.toast('已自动把字卡发到聊天'); } catch (e3) {} }, 200);
+}
+} catch (e4) {}
 actions.innerHTML = '<button class="ct-btn" id="ct-sync">同步到聊天</button><button class="ct-btn primary" id="ct-ok">收下字卡</button>';
 actions.querySelector('#ct-sync').addEventListener('click', function () {
 closeOverlay();
@@ -186,12 +195,6 @@ var list = loadHist();
 list.unshift({ ts: Date.now(), cards: cards, question: String(question || ''), target: target || '' });
 saveHist(list);
 setTimeout(function () { try { renderHist(); } catch (e1) {} }, 120);
-try {
-var auto = el('div-auto-send') && el('div-auto-send').checked;
-if (auto && window.chatAddIn) {
-cards.forEach(function (t, i) { setTimeout(function () { try { window.chatAddIn(t); } catch (e) {} }, i * 500); });
-}
-} catch (e) {}
 }
 function renderHist() {
 var box = el('div-history'); if (!box) return;
