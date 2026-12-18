@@ -1544,6 +1544,28 @@ _aPanComp();
 kbUndockPanels();
 } catch (eCN) {}
 }
+setInterval(function () {
+try {
+if (!_aPhone || !_aVV) return;
+var _sfInline = parseInt(_aPhone.style.height, 10);
+if (!(_sfInline > 0)) return;
+if (_aKb || _aProv) return;
+if (_aIsText(document.activeElement) || _aIsText(_aTextFocused)) return;
+var _sfVH = _aVV.height || 0;
+var _sfIH = window.innerHeight || 0;
+if (!(_sfIH > 0) || !(_sfVH > 0)) return;
+var _sfFull = _sfVH >= _sfIH - 8;
+var _sfStale = (_sfVH < _sfIH - 60) && (Date.now() - (_aVvChgAt || 0) > 2500);
+if (!_sfFull && !_sfStale) return;
+if (_sfInline >= _sfIH - 60) return;
+_aPhone.style.height = '';
+_aPhone.style.alignSelf = '';
+try { _aH = _sfIH; } catch (eH2) {}
+try { _aPanComp(); } catch (eP2) {}
+try { kbUndockPanels(); } catch (eU2) {}
+try { window.__mochiKbStuckFix = (window.__mochiKbStuckFix || 0) + 1; } catch (eX2) {}
+} catch (eSF) {}
+}, 800);
 try {
 document.addEventListener('touchstart', function (e) {
 try {
