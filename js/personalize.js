@@ -1591,7 +1591,7 @@ restoreTabbarIcons();
 const restoreAppIconOrder = () => {
 const DEFAULT_ICON_ORDER = {
 main: ['chat', 'home', 'mail', 'feed', 'calendar', 'memory', 'divination', 'note'],
-p2: ['music', 'stats', 'period', 'accounting', 'memo', 'notebook', 'chatcard'],
+p2: ['music', 'stats', 'period', 'accounting', 'memo', 'chatcard', 'notebook', 'punch'],
 p3: ['memo-arc', 'my-arc', 'eat', 'piggy', 'market', 'giftbox', 'setting']
 };
 const allGrids = Array.prototype.slice.call(document.querySelectorAll('.app-grid'));
