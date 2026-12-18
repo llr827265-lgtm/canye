@@ -819,7 +819,6 @@ if (readySent) return;
 readySent = true;
 try { window.__mochiDataReady = true; } catch (e) {}
 try { document.dispatchEvent(new Event('mochi-restore-done')); } catch (e) {}
-setTimeout(function () { try { if (window.__mochiRevealBoot) window.__mochiRevealBoot(); } catch (e) {} }, 400);
 };
 let finished = false;
 const finish = function () {

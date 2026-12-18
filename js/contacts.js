@@ -273,17 +273,16 @@ return true;
 } catch (e) { return false; }
 }
 function applyCidCorrection(saved) {
-if (!saved || saved === (window.__activeCid || 'default')) { try { if (window.__mochiRevealBoot) window.__mochiRevealBoot(); } catch (e) {} return; }
+if (!saved || saved === (window.__activeCid || 'default')) return;
 if (saved !== 'default') {
 let known = false;
 try { known = getContacts().some(c => c && c.id === saved); } catch (e) {}
-if (!known) { try { if (window.__mochiRevealBoot) window.__mochiRevealBoot(); } catch (e) {} return; }
+if (!known) return;
 }
 cidAutoFixTries = 99; // 已生效 → 本会话不再校正
 autoFixingCid = true;
 try { window.setActiveContact(saved); } catch (e) {}
 autoFixingCid = false;
-try { if (window.__mochiRevealBoot) window.__mochiRevealBoot(); } catch (e) {}
 try { console.info('[mochi] 启动校正：localStorage 无 active-contact，已按 IndexedDB 权威值切回桌面 ' + saved); } catch (e) {}
 }
 function correctCidFromIdb() {
